@@ -52,7 +52,16 @@ while True:
 
         center_world = pixel_to_world(u_center, v_center, K, D, R, tvec, -10.0)
         x, y, z = center_world
-        print(f"[info] center is {x:2f},{y:2f},{z:2f}")
+        cv2.putText(
+            show_image,
+            text=f"center: {x:.2f}, {y:.2f}, {z:.2f}",
+            org=(10, 30),  # 文字左下角坐标 (x, y)
+            fontFace=cv2.FONT_HERSHEY_SIMPLEX,  # 字体
+            fontScale=1.0,  # 字体大小
+            color=(255, 255, 255),
+            thickness=1,
+            lineType=cv2.LINE_AA,  # 抗锯齿，让文字更平滑
+        )
 
         points_world = np.array([[x, y, 0.0], [x, y, -20.0]], dtype=np.float64)
         points_image, _ = cv2.projectPoints(points_world, rvec, tvec, K, D)
